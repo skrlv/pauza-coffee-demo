@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 export const metadata: Metadata = {
-  title: "Пауза — кофе и немного времени",
+  title: "Пауза | Кофе и немного времени",
   description:
     "Кофе, выпечка и маленькие радости. Демонстрационный сайт кофейни: изучайте меню и сохраняйте любимое.",
   robots: { index: false, follow: false },

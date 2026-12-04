@@ -41,7 +41,7 @@ const FAQ = [
   ],
   [
     "Где находится «Пауза»?",
-    "«Пауза» — вымышленная кофейня. Этот проект показывает, каким может быть сайт реального места. Поэтому здесь нет адреса, телефона и часов работы.",
+    "Мы придумали кофейню «Пауза» для демонстрации. Этот проект показывает, каким может быть сайт реального места. Поэтому здесь нет адреса, телефона и часов работы.",
   ],
 ];
 
@@ -246,7 +246,7 @@ export default function CoffeeSite() {
     <>
       <header className="site-header">
         <div className="container header-inner">
-          <a href="#top" className="brand" aria-label="Пауза — на главную">
+          <a href="#top" className="brand" aria-label="Пауза, на главную">
             <span className="brand-icon">
               <Icon name="cup" size={25} />
             </span>
@@ -351,9 +351,9 @@ export default function CoffeeSite() {
 
         <div className="intro-strip container">
           <span>Тёплые чашки</span>
-          <i aria-hidden="true">✳</i>
+          <i aria-hidden="true"><Icon name="star" size={19} /></i>
           <span>Знакомые вкусы</span>
-          <i aria-hidden="true">✳</i>
+          <i aria-hidden="true"><Icon name="star" size={19} /></i>
           <span>Ваш собственный темп</span>
         </div>
 
@@ -593,7 +593,7 @@ export default function CoffeeSite() {
               </h3>
               <p>
                 {favoritesOnly && !favorites.length
-                  ? "Нажмите на сердечко у напитка или десерта — и он появится здесь."
+                  ? "Нажмите на сердечко у напитка или десерта, и он появится здесь."
                   : "Попробуйте другой запрос или сбросьте фильтры. В меню ещё много приятного."}
               </p>
               <button className="button" type="button" onClick={resetFilters}>
@@ -629,11 +629,11 @@ export default function CoffeeSite() {
             <div className="about-copy">
               <span className="eyebrow">02 / Больше, чем чашка</span>
               <h2 id="about-title">
-                Не спешить —<br />
+                Не спешить<br />
                 тоже <em>план.</em>
               </h2>
               <p>
-                Иногда лучший пункт в расписании — тот, где можно просто
+                Иногда в расписании стоит оставить время, чтобы просто
                 выдохнуть. Выбрать кофе, открыть книгу или поговорить обо всём
                 на свете.
               </p>
@@ -726,7 +726,7 @@ export default function CoffeeSite() {
               <details key={question}>
                 <summary>
                   {question}
-                  <span aria-hidden="true">+</span>
+                  <span aria-hidden="true"><Icon name="plus" size={18} /></span>
                 </summary>
                 <p>{answer}</p>
               </details>
@@ -766,7 +766,7 @@ export default function CoffeeSite() {
               Проект на GitHub
               <Icon name="arrow" size={14} />
             </a>
-            <a href="#top">Наверх ↑</a>
+            <a href="#top">Наверх <Icon name="up" size={15} /></a>
           </div>
         </div>
       </footer>
@@ -821,7 +821,7 @@ export default function CoffeeSite() {
                 {activeItem.ingredients.join(", ")}.
               </p>
               <p className="dialog-demo">
-                Позиция демонстрационная. Фотография — иллюстрация, состав и
+                Позиция демонстрационная. Фотография служит иллюстрацией, состав и
                 цена условные.
               </p>
               <button

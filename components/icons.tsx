@@ -9,6 +9,9 @@ export function Icon({
   filled?: boolean;
 }) {
   const paths: Record<string, ReactNode> = {
+    up: <path d="M12 20V4m-7 7 7-7 7 7" />,
+    plus: <path d="M4 12h16M12 4v16" />,
+    star: <path d="M12 1v22M1 12h22M4 4l16 16M20 4 4 20" />,
     arrow: (
       <>
         <path d="M5 19 19 5M5 5h14v14" />

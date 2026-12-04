@@ -2129,3 +2129,8 @@ em {
     transition: none !important;
   }
 }
+
+@media (max-width: 768px) {
+  .dialog-close { min-width: 44px; min-height: 44px; }
+  .footer-bottom > a { min-height: 44px; }
+}
