@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Script from "next/script";
-import { createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CATEGORY_OPTIONS,
   MENU_ITEMS,
@@ -329,13 +329,15 @@ export default function CoffeeSite() {
               ))}
             </div>
           </div>
-          {createElement("portfolio-model", {"class": "model-stage scene-pauza", "data-title": "Круассан", "data-film": "orbit.mp4", "data-orbit": "28deg 57deg 103%"}, <>
-          <a className="model-launch" href="https://polyhaven.com/a/croissant" aria-label="Рассмотреть круассан в интерактивном просмотре">
-            <span className="model-visual"><img className="model-poster" src={sitePath("/studio/poster.webp")} alt="Круассан" width="960" height="640" fetchPriority="high" /></span>
-            <span className="model-action"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m12 2.8 8.4 4.8v8.8L12 21.2l-8.4-4.8V7.6L12 2.8Zm0 9.3 8.2-4.5M12 12.1 3.8 7.6m8.2 4.5v8.7"/></svg> Рассмотреть круассан<span className="model-dimension" aria-hidden="true">3D</span></span>
-          </a>
-          <div className="model-caption"><span>Из печи · Круассан</span><span className="model-credit"><a href="https://polyhaven.com/a/croissant" target="_blank" rel="noopener noreferrer">Dario Barresi и Greg Zaal</a><span aria-hidden="true">·</span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a></span></div>
-        </>)}
+          <div className="cafe-cover-photo">
+            <img
+              src={sitePath("/images/coffee-cover-920.webp")}
+              srcSet={`${sitePath("/images/coffee-cover-540.webp")} 540w, ${sitePath("/images/coffee-cover-920.webp")} 920w, ${sitePath("/images/coffee-cover-1360.webp")} 1360w, ${sitePath("/images/coffee-cover-1600.webp")} 1600w`}
+              sizes="(max-width: 700px) 100vw, max(56vw, min(1140px, calc(150svh - 207px)))"
+              alt="Три чашки кофе, над которыми встречаются руки гостей"
+              width={1600} height={1067} fetchPriority="high"
+            />
+          </div>
         </section>
 
         <section
