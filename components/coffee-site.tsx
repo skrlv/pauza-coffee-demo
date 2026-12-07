@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Script from "next/script";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CATEGORY_OPTIONS,
@@ -18,7 +19,6 @@ import {
 } from "@/lib/favorites";
 import { sitePath } from "@/lib/paths";
 import { Icon } from "./icons";
-import { usePageMotion } from "./motion";
 
 const rubles = (price: number) =>
   new Intl.NumberFormat("ru-RU", {
@@ -26,6 +26,9 @@ const rubles = (price: number) =>
     currency: "RUB",
     maximumFractionDigits: 0,
   }).format(price);
+const coverItems = MENU_ITEMS.filter((item) =>
+  ["espresso", "cappuccino", "butter-croissant"].includes(item.id),
+);
 const FAQ = [
   [
     "Как работает избранное?",
@@ -46,7 +49,6 @@ const FAQ = [
 ];
 
 export default function CoffeeSite() {
-  usePageMotion();
   const [category, setCategory] = useState<Category>("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<MenuSort>("default");
@@ -310,52 +312,33 @@ export default function CoffeeSite() {
         )}
       </header>
 
+      <Script type="module" src={sitePath("/moments/moments.js")} strategy="afterInteractive" />
       <main id="main">
-        <section className="coffee-hero container" aria-labelledby="hero-title">
-          <div className="coffee-poster">
-            <span className="eyebrow">
-              Маленькая кофейня. Большая любовь к простому.
-            </span>
-            <h1 id="hero-title">
-              Немного кофе.
-              <br />
-              <em>Больше радости.</em>
-            </h1>
-            <div className="coffee-invitation">
-              <p>
-                Любимый вкус, тёплая чашка
-                <br />и время, которое принадлежит вам.
-              </p>
-              <a href="#menu" className="button" onClick={resetFilters}>
-                Найти свой вкус <Icon name="arrow" size={19} />
-              </a>
+        <section className="cafe-cover container" data-enter="" aria-labelledby="hero-title">
+          <div className="cafe-menu-cover">
+            <div className="cafe-title">
+              <h1 id="hero-title">Кофе<br /><em>и выпечка.</em></h1>
+              <p>От короткого эспрессо до матча-латте. К чашке можно выбрать круассан или десерт.</p>
+              <a href="#menu" className="button" onClick={resetFilters}>Открыть меню <Icon name="arrow" size={18} /></a>
+            </div>
+            <div className="cafe-tasting" aria-label="Из меню кофейни">
+              {coverItems.map((item) => (
+                  <button type="button" key={item.id} onClick={(event) => openItem(item, event.currentTarget)}>
+                    <span>{item.title}</span><i aria-hidden="true" /><span>{rubles(item.price)}</span>
+                  </button>
+              ))}
             </div>
           </div>
-          <div className="coffee-photo">
-            <Image
-              src={sitePath("/images/hero.jpg")}
-              alt="Три чашки кофе для маленькой паузы вместе"
-              fill
-              priority
-              sizes="(max-width: 760px) 100vw, 1280px"
-              className="coffee-poster-image"
+          <div className="cafe-cover-photo">
+            <img
+              src={sitePath("/images/coffee-cover-920.webp")}
+              srcSet={`${sitePath("/images/coffee-cover-540.webp")} 540w, ${sitePath("/images/coffee-cover-920.webp")} 920w, ${sitePath("/images/coffee-cover-1360.webp")} 1360w, ${sitePath("/images/coffee-cover-1600.webp")} 1600w`}
+              sizes="(max-width: 700px) 100vw, 56vw"
+              alt="Три чашки кофе, над которыми встречаются руки гостей"
+              width={1600} height={1067} fetchPriority="high"
             />
           </div>
-          <div className="coffee-photo-caption">
-            <span>КОФЕ / ВЫПЕЧКА / МАЛЕНЬКИЕ РАДОСТИ</span>
-            <span className="coffee-mark">
-              <Icon name="sun" size={20} /> С хорошим вкусом к жизни
-            </span>
-          </div>
         </section>
-
-        <div className="intro-strip container">
-          <span>Тёплые чашки</span>
-          <i aria-hidden="true"><Icon name="star" size={19} /></i>
-          <span>Знакомые вкусы</span>
-          <i aria-hidden="true"><Icon name="star" size={19} /></i>
-          <span>Ваш собственный темп</span>
-        </div>
 
         <section
           className="menu-section section container"
@@ -365,11 +348,7 @@ export default function CoffeeSite() {
           <div className="section-heading">
             <div>
               <span className="eyebrow">01 / Выбирайте по настроению</span>
-              <h2 id="menu-title" tabIndex={-1} ref={menuHeading}>
-                Что сделает
-                <br />
-                день <em>вкуснее?</em>
-              </h2>
+              <h2 id="menu-title" tabIndex={-1} ref={menuHeading}>Меню <em>кофейни</em></h2>
             </div>
             <div className="menu-intro">
               <p>
@@ -617,7 +596,7 @@ export default function CoffeeSite() {
           aria-labelledby="about-title"
         >
           <div className="container about-grid">
-            <div className="about-visual">
+            <div className="about-visual" data-moment="picture-develops" data-moment-opts='{"look":"film","duration":1100}'>
               <Image
                 src={sitePath("/images/interior.jpg")}
                 alt="Уютное пространство кофейни с тёплым светом"
@@ -628,10 +607,7 @@ export default function CoffeeSite() {
             </div>
             <div className="about-copy">
               <span className="eyebrow">02 / Больше, чем чашка</span>
-              <h2 id="about-title">
-                Не спешить<br />
-                тоже <em>план.</em>
-              </h2>
+              <h2 id="about-title">За столиком <em>в «Паузе»</em></h2>
               <p>
                 Иногда в расписании стоит оставить время, чтобы просто
                 выдохнуть. Выбрать кофе, открыть книгу или поговорить обо всём
@@ -682,9 +658,7 @@ export default function CoffeeSite() {
           <div>
             <span className="eyebrow">Хорошее хочется повторить</span>
             <h2>
-              Для вашего
-              <br />
-              <em>«как обычно».</em>
+              Ваше <em>избранное</em>
             </h2>
           </div>
           <div className="favorites-banner-copy">
@@ -711,11 +685,7 @@ export default function CoffeeSite() {
         >
           <div className="faq-intro">
             <span className="eyebrow">03 / Хорошо знать</span>
-            <h2 id="faq-title">
-              Ещё пара
-              <br />
-              <em>моментов.</em>
-            </h2>
+            <h2 id="faq-title">Вопросы <em>о меню</em></h2>
             <p>
               О меню, избранном
               <br />и этой демо-кофейне.

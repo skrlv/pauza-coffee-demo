@@ -8,7 +8,7 @@
   --white: #fffaf3;
   --ink: #3e2828;
   --wine: #52262b;
-  --muted: #77645e;
+  --muted: #66534e;
   --line: #ded3c7;
   --blush: #eaddd1;
   --clay: #a96c51;
@@ -385,24 +385,6 @@ em {
   font-size: 20px;
   line-height: 1.2;
   letter-spacing: 0;
-}
-.intro-strip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 48px;
-  border-bottom: 1px solid var(--line);
-  padding-block: 29px;
-  text-align: center;
-  font-family: Georgia, serif;
-  font-size: 20px;
-  color: var(--wine);
-}
-.intro-strip i {
-  font-style: normal;
-  font-size: 24px;
-  line-height: 1;
-  color: var(--clay);
 }
 .section-heading {
   display: flex;
@@ -1225,10 +1207,6 @@ em {
   .hero-stamp > span {
     font-size: 7px;
   }
-  .intro-strip {
-    gap: 30px;
-    font-size: 18px;
-  }
   .section {
     padding-block: 80px;
   }
@@ -1433,18 +1411,6 @@ em {
   }
   .hero-bottom > span:last-child {
     display: none;
-  }
-  .intro-strip {
-    gap: 14px;
-    font-size: 14px;
-    line-height: 1.35;
-    padding-block: 22px;
-  }
-  .intro-strip i {
-    font-size: 17px;
-  }
-  .intro-strip > span {
-    max-width: 100px;
   }
   .section {
     padding-block: 63px;
@@ -1873,78 +1839,6 @@ em {
 }
 
 /* A café poster: typography and photography each have their own space. */
-.coffee-hero {
-  padding-top: 28px;
-}
-.coffee-poster {
-  text-align: center;
-  padding: 16px 20px 40px;
-}
-.coffee-poster > .eyebrow {
-  font-size: 10px;
-  letter-spacing: 1.4px;
-}
-.coffee-poster h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(58px, 7.8vw, 112px);
-  line-height: 1.01;
-  letter-spacing: -0.055em;
-  color: var(--wine);
-  margin: 24px 0 28px;
-  text-wrap: balance;
-}
-.coffee-poster h1 em {
-  color: #a15f46;
-}
-.coffee-invitation {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 38px;
-}
-.coffee-invitation p {
-  font-size: 14px;
-  line-height: 1.7;
-  text-align: left;
-  color: var(--muted);
-}
-.coffee-invitation .button {
-  border-radius: 50px;
-  padding-inline: 25px;
-}
-.coffee-photo {
-  position: relative;
-  height: clamp(260px, 30vw, 430px);
-  overflow: hidden;
-  border-radius: 180px 180px 8px 8px;
-  background: #b8987b;
-}
-.coffee-poster-image {
-  object-fit: cover;
-  object-position: center 51%;
-}
-.coffee-photo-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  padding: 18px 4px;
-  color: var(--wine);
-  font-size: 9px;
-  letter-spacing: 1px;
-}
-.coffee-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: Georgia, serif;
-  font-size: 16px;
-  letter-spacing: 0;
-  font-style: italic;
-}
-.coffee-mark svg {
-  animation: coffee-sun 12s linear 2;
-}
 .button {
   transition:
     background 0.22s,
@@ -1964,7 +1858,7 @@ em {
   transition: transform 0.24s;
 }
 .product-dialog[open] {
-  animation: coffee-dialog 0.28s ease both;
+  animation: coffee-dialog 200ms cubic-bezier(.23,1,.32,1) both;
 }
 .menu-card {
   animation: coffee-card 0.45s ease both;
@@ -1992,8 +1886,8 @@ em {
 }
 @keyframes coffee-dialog {
   from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    opacity: .92;
+    transform: scale(.985);
   }
   to {
     opacity: 1;
@@ -2011,46 +1905,6 @@ em {
   }
 }
 @media (max-width: 760px) {
-  .coffee-hero {
-    padding-top: 18px;
-  }
-  .coffee-poster {
-    padding: 10px 0 28px;
-  }
-  .coffee-poster > .eyebrow {
-    font-size: 9px;
-    max-width: 260px;
-    margin-inline: auto;
-    line-height: 1.7;
-  }
-  .coffee-poster h1 {
-    font-size: clamp(43px, 11vw, 72px);
-    letter-spacing: -0.05em;
-    line-height: 1.08;
-    margin: 20px 0 24px;
-  }
-  .coffee-invitation {
-    flex-direction: column;
-    gap: 20px;
-  }
-  .coffee-invitation p {
-    text-align: center;
-    font-size: 13px;
-  }
-  .coffee-photo {
-    height: 260px;
-    border-radius: 90px 90px 6px 6px;
-  }
-  .coffee-photo-caption {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
-    padding-block: 15px;
-    font-size: 8px;
-  }
-  .coffee-mark {
-    font-size: 15px;
-  }
   .category-filters {
     flex-wrap: wrap;
   }
@@ -2134,3 +1988,46 @@ em {
   .dialog-close { min-width: 44px; min-height: 44px; }
   .footer-bottom > a { min-height: 44px; }
 }
+
+:root { --paper: #f8f1e3; --wine: #53232c; }
+.cafe-cover {
+  display: grid; grid-template-columns: minmax(0,.95fr) minmax(0,1.05fr);
+  padding-block: 24px 36px; min-height: min(820px, calc(100svh - 78px));
+}
+.cafe-menu-cover { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; background: var(--wine); color: var(--paper); padding: clamp(32px, 4vw, 74px); }
+.cafe-title { margin-block: auto; }
+.cafe-title h1 { margin: 0; font: 500 clamp(58px, 6.7vw, 110px)/1.03 Literata, Georgia, serif; letter-spacing: -.055em; }
+.cafe-title h1 em { color: #eac8a1; font-weight: inherit; }
+.cafe-title p { max-width: 32ch; font-size: clamp(16px, 1.35vw, 21px); line-height: 1.55; margin-block: 24px; }
+.cafe-title .button { background: var(--paper); color: var(--wine); min-height: 48px; padding-inline: 24px; gap: 30px; border-radius: 40px; }
+.cafe-tasting { border-block: 1px solid #a67e76; padding-block: 6px; }
+.cafe-tasting button { display: flex; width: 100%; gap: .6em; align-items: baseline; text-align: left; padding: 9px 0; min-height: 44px; background: none; border: 0; color: var(--paper); font: 500 17px Literata, Georgia, serif; }
+.cafe-tasting i { flex: 1; border-bottom: 1px dotted #a67e76; }
+.cafe-tasting button:focus-visible, .cafe-title a:focus-visible { outline-color: #fff; }
+.cafe-cover-photo { min-width: 0; isolation: isolate; position: relative; overflow: hidden; background: #ab8b67; }
+.cafe-cover-photo img { object-fit: cover; object-position: 52% 50%; }
+.menu-section h2, .about-section h2, .faq-section h2, .card-title-row h3 { font-family: Literata, Georgia, serif; font-weight: 500; }
+.menu-card { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cafe-cover-photo img { animation: cafe-pour 850ms cubic-bezier(.23,1,.32,1) both; }
+  @keyframes cafe-pour { from { transform: scale(1.045); opacity: .75; } }
+  .cafe-tasting button:active, .button:active { transform: scale(.98); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .cafe-title .button:hover { background: #f3d4ae; }
+  .cafe-tasting button:hover { color: #efc492; }
+}
+@media (max-width: 700px) {
+  .cafe-cover { grid-template-columns: 1fr; padding-block: 12px 18px; min-height: 0; }
+  .cafe-menu-cover { display: contents; }
+  .cafe-title, .cafe-tasting { background: var(--wine); color: var(--paper); }
+  .cafe-title { padding: 27px 22px 24px; }
+  .cafe-title h1 { font-size: clamp(48px, 13.3vw, 78px); }
+  .cafe-title p { font-size: 15px; margin-block: 14px; }
+  .cafe-title .button { width: 100%; justify-content: space-between; }
+  .cafe-cover-photo { grid-row: 2; height: clamp(170px, 56vw, 350px); }
+  .cafe-tasting { padding: 7px 22px; border: none; }
+  .cafe-tasting button { font-size: 15px; }
+}
+
+.cafe-cover-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; }
