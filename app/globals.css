@@ -8,7 +8,7 @@
   --white: #fffaf3;
   --ink: #3e2828;
   --wine: #52262b;
-  --muted: #66534e;
+  --muted: #51413d;
   --line: #ded3c7;
   --blush: #eaddd1;
   --clay: #a96c51;
@@ -2035,7 +2035,8 @@ em {
 .menu-tools { align-items: end; }
 .menu-search-field { width: 100%; max-width: 480px; }
 .menu-search-field > label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
-.search-box:focus-within { outline: 2px solid var(--wine); }
+.search-box:focus-within { border-color: var(--wine); }
+.search-box input:focus-visible { outline: 2px solid var(--wine); outline-offset: 1px; border-radius: 2px; }
 @media (max-width: 760px) { .menu-tools { align-items: stretch; } }
 
 html:has(:focus-visible) { scroll-behavior: auto; }
