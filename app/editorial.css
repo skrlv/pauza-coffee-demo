@@ -54,3 +54,42 @@
   .cafe-tasting { display: block; margin-top: 23px; padding: 4px 0 10px; }
   .cafe-tasting button { width: 100%; }
 }
+
+.cafe-cover { background: #622735; color: #fff0d7; border-color: #622735; gap: 0 clamp(24px,5vw,86px); }
+.cafe-cover .cafe-title,.cafe-title h1,.cafe-title p { color: #fff2d9; }
+.cafe-title h1 em { color: #ffbe94; }
+.cafe-imprint { border-color: #d29888; }
+.cafe-title .button { background: #ffe9c8; border-color: #ffe9c8; color: #512330; }
+.cafe-cover :focus-visible { outline-color: #f5ad58; }
+.cafe-cover-photo { transform: rotate(-2deg); box-shadow: 8px 10px 0 #32101875; }
+.cafe-tasting { margin-top: 22px; padding: 8px 0; color: #ffefd8; border-color: #ab7774; }
+.cafe-tasting button i { border-bottom-color: #b8877e; }
+.pair-ticket { grid-column: 1/-1; display: grid; grid-template-columns: 1fr auto minmax(100px,.5fr); align-items: center; gap: 18px; margin-inline: calc(-1 * clamp(24px,4.4vw,78px)); padding: 19px clamp(24px,4.4vw,78px); color: #482530; background: #f5e5c7; border-top: 2px dashed #825a52; }
+.pair-name,.pair-total { display: grid; gap: 2px; }
+.pair-name span,.pair-total span { font: 600 11px/1.3 sans-serif; text-transform: uppercase; letter-spacing: .09em; }
+.pair-name strong,.pair-total strong { font: 500 clamp(20px,2.7vw,40px)/1.1 Literata,Georgia,serif; letter-spacing: -.055em; }
+.pair-total { text-align: right; }
+.pair-total strong { font-variant-numeric: tabular-nums; }
+.pair-choices { display: flex; gap: 5px; }
+.pair-choices button { padding: 8px 13px; min-height: 40px; border-radius: 50px; color: #642a38; border: 1px solid #895d60; background: transparent; font: inherit; font-size: 14px; cursor: pointer; }
+.pair-choices button[aria-pressed="true"] { background: #622735; color: #fff0d6; }
+@media(prefers-reduced-motion:no-preference) {
+  .cafe-cover-photo { animation: cafe-print .8s cubic-bezier(.2,.78,.22,1) both; }
+  @keyframes cafe-print { from { transform: translateY(20px) rotate(2deg); } to { transform: translateY(0) rotate(-2deg); } }
+  .pair-total strong { animation: price-print .34s ease-out both; }
+  @keyframes price-print { from { clip-path: inset(0 0 95%); transform: translateY(5px); } }
+}
+@media(max-width:720px) {
+  .pair-ticket { grid-template-columns: minmax(0,1fr) auto; gap: 12px; margin-inline: -18px; padding: 16px; }
+  .pair-choices { grid-column: 1/-1; grid-row: 2; }
+  .pair-total { grid-area: 1/2; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion:no-preference) {
+
+    .about-section { view-timeline-name: --coffee-house; }
+    .about-section .photo-note { animation: margin-note linear both; animation-timeline: --coffee-house; animation-range: entry 5% entry 87%; }
+    @keyframes margin-note { from { rotate: -5deg; translate: 0 12px; } to { rotate: 1deg; translate: 0 0; } }
+  }
+}

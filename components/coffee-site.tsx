@@ -49,6 +49,9 @@ const FAQ = [
 ];
 
 export default function CoffeeSite() {
+  const [pairDrink, setPairDrink] = useState("espresso");
+  const pastry = coverItems.find(item => item.id === "butter-croissant")!;
+  const drink = coverItems.find(item => item.id === pairDrink)!;
   const [category, setCategory] = useState<Category>("all");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<MenuSort>("default");
@@ -339,6 +342,15 @@ export default function CoffeeSite() {
                 <span>{item.title}</span><i aria-hidden="true" /><span>{rubles(item.price)}</span>
               </button>
             ))}
+          </div>
+          <div className="pair-ticket">
+            <div className="pair-name"><span>К круассану</span><strong>Выберите кофе</strong></div>
+            <div className="pair-choices" role="group" aria-label="Кофе к круассану">
+              {coverItems.filter(item => item.id !== pastry.id).map(item => (
+                <button type="button" key={item.id} aria-pressed={pairDrink === item.id} onClick={() => setPairDrink(item.id)}>{item.title}</button>
+              ))}
+            </div>
+            <div className="pair-total" aria-live="polite" aria-atomic="true"><span>Цена пары</span><strong key={drink.id}>{rubles(drink.price + pastry.price)}</strong></div>
           </div>
         </section>
 
