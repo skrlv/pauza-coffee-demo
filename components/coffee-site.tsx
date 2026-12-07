@@ -19,6 +19,7 @@ import {
 } from "@/lib/favorites";
 import { sitePath } from "@/lib/paths";
 import { Icon } from "./icons";
+import ScrollStory from "./scroll-story";
 
 const rubles = (price: number) =>
   new Intl.NumberFormat("ru-RU", {
@@ -353,6 +354,7 @@ export default function CoffeeSite() {
             <div className="pair-total" aria-live="polite" aria-atomic="true"><span>Цена пары</span><strong key={drink.id}>{rubles(drink.price + pastry.price)}</strong></div>
           </div>
         </section>
+      <ScrollStory />
 
         <section
           className="menu-section section container"
