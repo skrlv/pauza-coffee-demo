@@ -314,29 +314,31 @@ export default function CoffeeSite() {
 
       <Script type="module" src={sitePath("/moments/moments.js")} strategy="afterInteractive" />
       <main id="main">
-        <section className="cafe-cover container" data-enter="" aria-labelledby="hero-title">
+        <section className="cafe-cover container" aria-labelledby="hero-title">
           <div className="cafe-menu-cover">
             <div className="cafe-title">
+              <span className="cafe-imprint">Кофейня «Пауза»</span>
               <h1 id="hero-title">Кофе<br /><em>и выпечка.</em></h1>
-              <p>От короткого эспрессо до матча-латте. К чашке можно выбрать круассан или десерт.</p>
+              <p>Короткий эспрессо, горячий капучино и хрустящий круассан. Выберите свою пару.</p>
               <a href="#menu" className="button" onClick={resetFilters}>Открыть меню <Icon name="arrow" size={18} /></a>
-            </div>
-            <div className="cafe-tasting" aria-label="Из меню кофейни">
-              {coverItems.map((item) => (
-                  <button type="button" key={item.id} onClick={(event) => openItem(item, event.currentTarget)}>
-                    <span>{item.title}</span><i aria-hidden="true" /><span>{rubles(item.price)}</span>
-                  </button>
-              ))}
             </div>
           </div>
           <div className="cafe-cover-photo">
-            <img
-              src={sitePath("/images/coffee-cover-920.webp")}
-              srcSet={`${sitePath("/images/coffee-cover-540.webp")} 540w, ${sitePath("/images/coffee-cover-920.webp")} 920w, ${sitePath("/images/coffee-cover-1360.webp")} 1360w, ${sitePath("/images/coffee-cover-1600.webp")} 1600w`}
-              sizes="(max-width: 700px) 100vw, max(56vw, min(1140px, calc(150svh - 207px)))"
-              alt="Три чашки кофе, над которыми встречаются руки гостей"
-              width={1600} height={1067} fetchPriority="high"
-            />
+            <img src={sitePath("/images/table-900.webp")}
+              srcSet={`${sitePath("/images/table-500.webp")} 500w, ${sitePath("/images/table-900.webp")} 900w, ${sitePath("/images/table-1122.webp")} 1122w`}
+              sizes="(max-width: 720px) 90vw, 43vw" alt="Эспрессо и слоёный круассан на бордовом кофейном столике" width={1122} height={1402} fetchPriority="high" />
+            {coverItems.filter(item => item.id !== "cappuccino").map(item => (
+              <button className={`cafe-pin pin-${item.id}`} key={item.id} type="button" aria-label={`Подробнее: ${item.title}`} onClick={event => openItem(item, event.currentTarget)}>
+                <span aria-hidden="true">+</span> {item.title}
+              </button>
+            ))}
+          </div>
+          <div className="cafe-tasting" aria-label="Из меню кофейни">
+            {coverItems.map(item => (
+              <button type="button" key={item.id} onClick={event => openItem(item, event.currentTarget)}>
+                <span>{item.title}</span><i aria-hidden="true" /><span>{rubles(item.price)}</span>
+              </button>
+            ))}
           </div>
         </section>
 

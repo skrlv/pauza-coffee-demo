@@ -1,0 +1,56 @@
+.cafe-cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+  grid-template-rows: 1fr auto;
+  gap: 0 clamp(22px,4vw,76px);
+  align-items: center;
+  min-height: 0;
+  margin-block: 25px 0;
+  padding: clamp(32px,4vw,66px) clamp(24px,4.4vw,78px) 0;
+  color: #461320;
+  background: #ecbfa2;
+  border: 1px solid #793845;
+}
+.cafe-menu-cover { display: block; padding: 0; color: inherit; background: none; }
+.cafe-cover .cafe-title { padding: 0; background: transparent; color: #461320; }
+.cafe-imprint { display: inline-block; font-size: 12px; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; border-block: 1px solid #84434b; padding: 7px 0; }
+.cafe-title h1 { color: #461320; font: 500 clamp(72px,7.9vw,134px)/.92 Literata,Georgia,serif; letter-spacing: -.085em; margin: 22px 0; }
+.cafe-title h1 em { color: #751c33; font-weight: 450; }
+.cafe-title p { margin: 18px 0 21px; color: #492830; font-size: clamp(15px,1.25vw,20px); max-width: 33ch; }
+.cafe-title .button { background: #591b29; border-color: #591b29; color: #fff7da; }
+.cafe-title .button:hover { background: #42202a; color: #fff; }
+.cafe-cover-photo {
+  grid-column: 2; grid-row: 1; align-self: center; isolation: isolate;
+  width: 100%; height: auto; aspect-ratio: 1 / 1.05; max-height: 560px;
+  border: clamp(5px,.6vw,10px) solid #fff2d2; transform: rotate(2deg);
+  overflow: visible; background: #650e19; box-shadow: 4px 7px 0 #8b493832;
+}
+.cafe-cover-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.cafe-pin { position: absolute; z-index: 1; display: flex; align-items: center; gap: 5px; min-height: 42px; padding: 3px 12px 3px 7px; border: 1px solid #5c272a; background: #fff4d8; color: #471a23; border-radius: 100px; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.2; transform: rotate(-2deg); }
+.cafe-pin span { font-size: 18px; }
+.cafe-pin:hover { background: #fff; }
+.pin-espresso { top: 12%; right: 4%; }
+.pin-butter-croissant { bottom: 16%; left: 4%; }
+.cafe-tasting { display: grid; grid-column: 1/-1; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,3vw,54px); padding: 16px 0; margin-top: 30px; border-top: 1px solid #8b5751; color: #461320; background: none; }
+.cafe-tasting button { color: inherit; border: 0; padding: 6px 0; min-height: 44px; }
+.cafe-tasting button i { border-bottom-color: #895652; }
+.cafe-cover :focus-visible { outline: 3px solid #551225; outline-offset: 3px; }
+.menu-section .section-heading { border-block-start: 2px solid #582c33; padding-top: 23px; }
+.menu-section .card-visual { border-radius: 64px 64px 0 0 / 18px 18px 0 0; }
+.menu-section .menu-card { border: 0; border-top: 1px solid #b4957e; padding-top: 10px; border-radius: 0; background: transparent; }
+.menu-section .card-content { padding-inline: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cafe-cover-photo { animation: cafe-place .58s cubic-bezier(.2,.75,.3,1) both; }
+  @keyframes cafe-place { from { opacity: .65; transform: translateY(9px) rotate(0); } }
+}
+@media (max-width: 720px) {
+  .cafe-cover { grid-template-columns: 1fr; grid-template-rows: auto auto auto; padding: 23px 18px 0; margin-top: 12px; }
+  .cafe-title h1 { font-size: clamp(56px,11vw,84px); }
+  .cafe-title h1 br { display: none; }
+  .cafe-title h1 em::before { content: " "; }
+  .cafe-title .button { width: auto; }
+  .cafe-cover-photo { grid-column: 1; grid-row: 2; margin-top: 24px; aspect-ratio: 1.28; width: 97%; justify-self: center; height: auto; }
+  .cafe-tasting { display: block; margin-top: 23px; padding: 4px 0 10px; }
+  .cafe-tasting button { width: 100%; }
+}
