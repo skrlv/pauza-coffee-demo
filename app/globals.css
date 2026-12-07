@@ -2031,3 +2031,11 @@ em {
 }
 
 .cafe-cover-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.menu-tools { align-items: end; }
+.menu-search-field { width: 100%; max-width: 480px; }
+.menu-search-field > label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.search-box:focus-within { outline: 2px solid var(--wine); }
+@media (max-width: 760px) { .menu-tools { align-items: stretch; } }
+
+html:has(:focus-visible) { scroll-behavior: auto; }

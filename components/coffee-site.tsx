@@ -333,7 +333,7 @@ export default function CoffeeSite() {
             <img
               src={sitePath("/images/coffee-cover-920.webp")}
               srcSet={`${sitePath("/images/coffee-cover-540.webp")} 540w, ${sitePath("/images/coffee-cover-920.webp")} 920w, ${sitePath("/images/coffee-cover-1360.webp")} 1360w, ${sitePath("/images/coffee-cover-1600.webp")} 1600w`}
-              sizes="(max-width: 700px) 100vw, 56vw"
+              sizes="(max-width: 700px) 100vw, max(56vw, min(1140px, calc(150svh - 207px)))"
               alt="Три чашки кофе, над которыми встречаются руки гостей"
               width={1600} height={1067} fetchPriority="high"
             />
@@ -360,32 +360,32 @@ export default function CoffeeSite() {
           </div>
 
           <div className="menu-tools">
-            <div className="search-box">
-              <Icon name="search" size={19} />
-              <label className="sr-only" htmlFor="menu-search">
-                Поиск по меню
-              </label>
-              <input
-                id="menu-search"
-                ref={searchRef}
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Латте, миндаль или что-то ещё…"
-                type="search"
-                autoComplete="off"
-              />
-              {query && (
-                <button
-                  type="button"
-                  aria-label="Очистить поиск"
-                  onClick={() => {
-                    setQuery("");
-                    searchRef.current?.focus();
-                  }}
-                >
-                  <Icon name="close" size={17} />
-                </button>
-              )}
+            <div className="menu-search-field">
+              <label htmlFor="menu-search">Поиск по меню</label>
+              <div className="search-box">
+                <Icon name="search" size={19} />
+                <input
+                  id="menu-search"
+                  ref={searchRef}
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  placeholder="Латте, миндаль или что-то ещё…"
+                  type="search"
+                  autoComplete="off"
+                />
+                {query && (
+                  <button
+                    type="button"
+                    aria-label="Очистить поиск"
+                    onClick={() => {
+                      setQuery("");
+                      searchRef.current?.focus();
+                    }}
+                  >
+                    <Icon name="close" size={17} />
+                  </button>
+                )}
+              </div>
             </div>
             <div className="sort-control">
               <label htmlFor="menu-sort">Порядок</label>
